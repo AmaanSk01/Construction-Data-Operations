@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildCore — Construction Data Operations Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+header,main{max-width:1100px;margin:auto;padding:28px}
+h1{margin:0 0 8px}.note{color:#fbbf24}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#1e293b;border-radius:14px;padding:18px}
+.green{color:#4ade80}.amber{color:#fbbf24}.red{color:#f87171}
+table{width:100%;border-collapse:collapse;background:#1e293b}th,td{padding:10px;text-align:left;border-bottom:1px solid #334155}
+</style>
+</head>
+<body>
+<header>
+<h1>BuildCore — Construction Data Operations</h1>
+<p>Executive dashboard summary by Amaan Shaikh. Budget, schedule, CPI/SPI and RAG across 6 simulated luxury projects.</p>
+<p class="note">Simulated demo data only — no real employer or client data, and no live Airtable base is claimed.</p>
+</header>
+<main>
+<section class="grid">
+<div class="card"><h2>6</h2><p>Projects · India, USA, Argentina</p></div>
+<div class="card"><h2>9</h2><p>Linked Airtable tables in the blueprint</p></div>
+<div class="card"><h2>3 Green · 2 Amber · 1 Red</h2><p>Portfolio RAG health</p></div>
+<div class="card"><h2>CPI / SPI</h2><p>Earned-value tracking on every project</p></div>
+</section>
+<h2>Portfolio (simulated)</h2>
+<table>
+<tr><th>Project</th><th>Country</th><th>Progress</th><th>CPI</th><th>SPI</th><th>RAG</th></tr>
+<tr><td>Azure Bay Villas</td><td>India</td><td>64%</td><td>1.04</td><td>0.97</td><td class="amber">Amber</td></tr>
+<tr><td>Meridian Heights</td><td>India</td><td>55%</td><td>1.08</td><td>1.02</td><td class="green">Green</td></tr>
+<tr><td>Palm Crown Residences</td><td>USA</td><td>63%</td><td>0.96</td><td>0.92</td><td class="amber">Amber</td></tr>
+<tr><td>Hudson Sky Penthouses</td><td>USA</td><td>49%</td><td>1.01</td><td>1.05</td><td class="green">Green</td></tr>
+<tr><td>Recoleta Grand Suites</td><td>Argentina</td><td>66%</td><td>0.91</td><td>0.88</td><td class="red">Red</td></tr>
+<tr><td>Puerto Madero Towers</td><td>Argentina</td><td>44%</td><td>1.06</td><td>0.99</td><td class="green">Green</td></tr>
+</table>
+<p>Delay-cost simulator: estimated delay cost = delay days × daily site overhead + escalation. See the Python sample in this repository.</p>
+<script>
+const rag=(cpi,spi)=>cpi<0.95||spi<0.90?'Red':(cpi<1||spi<1?'Amber':'Green');
+console.log('BuildCore RAG example:',rag(0.91,0.88));
+</script>
+</main>
+</body>
+</html>
